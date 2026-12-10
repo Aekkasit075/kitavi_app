@@ -2,26 +2,47 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'core/app_constants.dart';
+import 'screens/add_item_screen.dart';
+import 'screens/edit_item_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/login_success_screen.dart';
+import 'screens/notifications_screen.dart';
 import 'screens/splash_screen.dart';
+import 'state/inventory_controller.dart';
 
 void main() {
   runApp(const KitaviApp());
 }
 
-class KitaviApp extends StatelessWidget {
+class KitaviApp extends StatefulWidget {
   const KitaviApp({super.key});
 
   @override
+  State<KitaviApp> createState() => _KitaviAppState();
+}
+
+class _KitaviAppState extends State<KitaviApp> {
+  // ที่เก็บข้อมูลคลังวัตถุดิบ (ในหน่วยความจำ) ใช้ร่วมกันทุกหน้า
+  final InventoryController _inventory = InventoryController();
+
+  @override
+  void dispose() {
+    _inventory.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Kitavi',
-      debugShowCheckedModeBanner: false,
-      theme: _buildTheme(),
-      initialRoute: AppRoutes.splash,
-      onGenerateRoute: _onGenerateRoute,
+    return InventoryScope(
+      controller: _inventory,
+      child: MaterialApp(
+        title: 'Kitavi',
+        debugShowCheckedModeBanner: false,
+        theme: _buildTheme(),
+        initialRoute: AppRoutes.splash,
+        onGenerateRoute: _onGenerateRoute,
+      ),
     );
   }
 }
@@ -42,6 +63,15 @@ Route<dynamic> _onGenerateRoute(RouteSettings settings) {
     case AppRoutes.home:
       page = const HomeScreen();
       break;
+    case AppRoutes.addItem:
+      page = const AddItemScreen();
+      break;
+    case AppRoutes.editItem:
+      page = EditItemScreen(itemId: settings.arguments as String);
+      break;
+    case AppRoutes.notifications:
+      page = const NotificationsScreen();
+      break;
     default:
       page = const SplashScreen();
   }
@@ -49,7 +79,7 @@ Route<dynamic> _onGenerateRoute(RouteSettings settings) {
   // เปลี่ยนหน้าแบบ fade นุ่มๆ
   return PageRouteBuilder<void>(
     settings: settings,
-    transitionDuration: const Duration(milliseconds: 400),
+    transitionDuration: const Duration(milliseconds: 300),
     pageBuilder: (_, __, ___) => page,
     transitionsBuilder: (_, animation, __, child) =>
         FadeTransition(opacity: animation, child: child),
