@@ -2,8 +2,12 @@ import 'ingredient.dart';
 
 enum ExpiryStatus { expired, soon, fresh }
 
-/// ถ้าเหลือไม่เกินกี่วันถือว่า "ใกล้หมดอายุ"
-const int kSoonThresholdDays = 5;
+/// ตั้งค่าจำนวนวันที่ถือว่า "ใกล้หมดอายุ" (ผู้ใช้ปรับได้ในหน้าโปรไฟล์)
+class ExpiryConfig {
+  ExpiryConfig._();
+
+  static int soonDays = 5;
+}
 
 DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 
@@ -13,7 +17,7 @@ int daysUntil(DateTime expiry) =>
 ExpiryStatus statusForExpiry(DateTime expiry) {
   final d = daysUntil(expiry);
   if (d < 0) return ExpiryStatus.expired;
-  if (d <= kSoonThresholdDays) return ExpiryStatus.soon;
+  if (d <= ExpiryConfig.soonDays) return ExpiryStatus.soon;
   return ExpiryStatus.fresh;
 }
 

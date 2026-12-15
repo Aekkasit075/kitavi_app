@@ -1,6 +1,6 @@
 import '../models/ingredient.dart';
 
-/// ฐานข้อมูลวัตถุดิบและเครื่องปรุงจำลอง 100 รายการ (ยังไม่เชื่อมฐานข้อมูลจริง)
+/// ฐานข้อมูลวัตถุดิบและเครื่องปรุงจำลอง 103 รายการ (ยังไม่เชื่อมฐานข้อมูลจริง)
 /// ไอคอนของแต่ละรายการโหลดจาก CDN ตามอีโมจิ (เปลี่ยนอีโมจิ = เปลี่ยนไอคอน)
 const List<CatalogIngredient> kIngredientCatalog = [
   // เนื้อสัตว์และอาหารทะเล
@@ -52,12 +52,12 @@ const List<CatalogIngredient> kIngredientCatalog = [
   CatalogIngredient.count(id: 'pumpkin', name: 'ฟักทอง', emoji: '🎃', unit: 'ลูก', shelfLifeDays: 30, defaultQuantity: 1),
   CatalogIngredient.count(id: 'eggplant', name: 'มะเขือยาว', emoji: '🍆', unit: 'ลูก', shelfLifeDays: 7, defaultQuantity: 3),
   CatalogIngredient.count(id: 'bell_pepper', name: 'พริกหวาน', emoji: '🫑', unit: 'ลูก', shelfLifeDays: 10, defaultQuantity: 2),
-  CatalogIngredient.count(id: 'long_bean', name: 'ถั่วฝักยาว', emoji: '🌱', unit: 'มัด', shelfLifeDays: 5, defaultQuantity: 1),
+  CatalogIngredient.count(id: 'long_bean', name: 'ถั่วฝักยาว', emoji: '🫛', unit: 'มัด', shelfLifeDays: 5, defaultQuantity: 1),
   CatalogIngredient.count(id: 'holy_basil', name: 'กะเพรา', emoji: '🌿', unit: 'ถุง', shelfLifeDays: 5, defaultQuantity: 1),
   CatalogIngredient.count(id: 'sweet_basil', name: 'โหระพา', emoji: '🌿', unit: 'ถุง', shelfLifeDays: 5, defaultQuantity: 1),
   CatalogIngredient.count(id: 'lemongrass', name: 'ตะไคร้', emoji: '🌿', unit: 'ต้น', shelfLifeDays: 14, defaultQuantity: 5),
-  CatalogIngredient.count(id: 'galangal', name: 'ข่า', emoji: '🌿', unit: 'แง่ง', shelfLifeDays: 14, defaultQuantity: 2),
-  CatalogIngredient.count(id: 'ginger', name: 'ขิง', emoji: '🌿', unit: 'แง่ง', shelfLifeDays: 14, defaultQuantity: 2),
+  CatalogIngredient.count(id: 'galangal', name: 'ข่า', emoji: '🫚', unit: 'แง่ง', shelfLifeDays: 14, defaultQuantity: 2),
+  CatalogIngredient.count(id: 'ginger', name: 'ขิง', emoji: '🫚', unit: 'แง่ง', shelfLifeDays: 14, defaultQuantity: 2),
   // ผลไม้
   CatalogIngredient.count(id: 'lemon', name: 'มะนาว', emoji: '🍋', unit: 'ลูก', shelfLifeDays: 14, defaultQuantity: 4),
   CatalogIngredient.count(id: 'banana', name: 'กล้วย', emoji: '🍌', unit: 'ลูก', shelfLifeDays: 5, defaultQuantity: 6),
@@ -87,7 +87,7 @@ const List<CatalogIngredient> kIngredientCatalog = [
   CatalogIngredient.volume(id: 'fish_sauce', name: 'น้ำปลา', emoji: '🍶', unit: 'มล.', step: 100, shelfLifeDays: 365, defaultQuantity: 700),
   CatalogIngredient.volume(id: 'soy_sauce', name: 'ซีอิ๊วขาว', emoji: '🍶', unit: 'มล.', step: 100, shelfLifeDays: 365, defaultQuantity: 700),
   CatalogIngredient.volume(id: 'dark_soy', name: 'ซีอิ๊วดำ', emoji: '🍶', unit: 'มล.', step: 100, shelfLifeDays: 365, defaultQuantity: 300),
-  CatalogIngredient.volume(id: 'oyster_sauce', name: 'ซอสหอยนางรม', emoji: '🥫', unit: 'มล.', step: 100, shelfLifeDays: 365, defaultQuantity: 300),
+  CatalogIngredient.volume(id: 'oyster_sauce', name: 'ซอสหอยนางรม', emoji: '🦪', unit: 'มล.', step: 100, shelfLifeDays: 365, defaultQuantity: 300),
   CatalogIngredient.volume(id: 'seasoning_sauce', name: 'ซอสปรุงรส', emoji: '🍶', unit: 'มล.', step: 100, shelfLifeDays: 365, defaultQuantity: 300),
   CatalogIngredient.volume(id: 'ketchup', name: 'ซอสมะเขือเทศ', emoji: '🍅', unit: 'มล.', step: 100, shelfLifeDays: 180, defaultQuantity: 300),
   CatalogIngredient.volume(id: 'chili_sauce', name: 'ซอสพริก', emoji: '🌶️', unit: 'มล.', step: 100, shelfLifeDays: 180, defaultQuantity: 300),
@@ -97,16 +97,20 @@ const List<CatalogIngredient> kIngredientCatalog = [
   CatalogIngredient.mass(id: 'palm_sugar', name: 'น้ำตาลปี๊บ', emoji: '🍯', shelfLifeDays: 365, defaultQuantity: 500),
   CatalogIngredient.volume(id: 'honey', name: 'น้ำผึ้ง', emoji: '🍯', unit: 'มล.', step: 100, shelfLifeDays: 730, defaultQuantity: 300),
   CatalogIngredient.volume(id: 'vinegar', name: 'น้ำส้มสายชู', emoji: '🍶', unit: 'มล.', step: 100, shelfLifeDays: 730, defaultQuantity: 700),
-  CatalogIngredient.mass(id: 'tamarind', name: 'มะขามเปียก', emoji: '🫙', shelfLifeDays: 180, defaultQuantity: 200),
-  CatalogIngredient.mass(id: 'pepper', name: 'พริกไทย', emoji: '🧂', shelfLifeDays: 365, defaultQuantity: 100),
+  CatalogIngredient.mass(id: 'tamarind', name: 'มะขามเปียก', emoji: '🫘', shelfLifeDays: 180, defaultQuantity: 200),
+  CatalogIngredient.mass(id: 'pepper', name: 'พริกไทย', emoji: '⚫', shelfLifeDays: 365, defaultQuantity: 100),
   CatalogIngredient.mass(id: 'chili_powder', name: 'พริกป่น', emoji: '🌶️', shelfLifeDays: 365, defaultQuantity: 100),
-  CatalogIngredient.mass(id: 'red_curry_paste', name: 'พริกแกงแดง', emoji: '🫙', shelfLifeDays: 180, defaultQuantity: 100),
-  CatalogIngredient.mass(id: 'green_curry_paste', name: 'พริกแกงเขียวหวาน', emoji: '🫙', shelfLifeDays: 180, defaultQuantity: 100),
+  CatalogIngredient.mass(id: 'red_curry_paste', name: 'พริกแกงแดง', emoji: '🌶️', shelfLifeDays: 180, defaultQuantity: 100),
+  CatalogIngredient.mass(id: 'green_curry_paste', name: 'พริกแกงเขียวหวาน', emoji: '🫑', shelfLifeDays: 180, defaultQuantity: 100),
   CatalogIngredient.mass(id: 'chili_paste', name: 'น้ำพริกเผา', emoji: '🫙', shelfLifeDays: 180, defaultQuantity: 200),
-  CatalogIngredient.mass(id: 'shrimp_paste', name: 'กะปิ', emoji: '🫙', shelfLifeDays: 180, defaultQuantity: 200),
-  CatalogIngredient.mass(id: 'fermented_soybean', name: 'เต้าเจี้ยว', emoji: '🫙', shelfLifeDays: 365, defaultQuantity: 300),
-  CatalogIngredient.volume(id: 'cooking_oil', name: 'น้ำมันพืช', emoji: '🛢️', unit: 'มล.', step: 100, shelfLifeDays: 365, defaultQuantity: 1000),
+  CatalogIngredient.mass(id: 'shrimp_paste', name: 'กะปิ', emoji: '🦐', shelfLifeDays: 180, defaultQuantity: 200),
+  CatalogIngredient.mass(id: 'fermented_soybean', name: 'เต้าเจี้ยว', emoji: '🫘', shelfLifeDays: 365, defaultQuantity: 300),
+  CatalogIngredient.volume(id: 'cooking_oil', name: 'น้ำมันพืช', emoji: '🌻', unit: 'มล.', step: 100, shelfLifeDays: 365, defaultQuantity: 1000),
   CatalogIngredient.volume(id: 'olive_oil', name: 'น้ำมันมะกอก', emoji: '🫒', unit: 'มล.', step: 100, shelfLifeDays: 365, defaultQuantity: 500),
   CatalogIngredient.volume(id: 'sesame_oil', name: 'น้ำมันงา', emoji: '🍶', unit: 'มล.', step: 100, shelfLifeDays: 365, defaultQuantity: 200),
   CatalogIngredient.mass(id: 'seasoning_powder', name: 'ผงปรุงรส', emoji: '🧂', shelfLifeDays: 365, defaultQuantity: 200),
+  // เพิ่มเติม (ใช้ในสูตรอาหาร)
+  CatalogIngredient.mass(id: 'papaya', name: 'มะละกอดิบ', emoji: '🍈', shelfLifeDays: 5, defaultQuantity: 500),
+  CatalogIngredient.mass(id: 'bean_sprout', name: 'ถั่วงอก', emoji: '🌱', shelfLifeDays: 3, defaultQuantity: 200),
+  CatalogIngredient.count(id: 'kaffir_lime', name: 'ใบมะกรูด', emoji: '🍃', unit: 'ใบ', shelfLifeDays: 7, defaultQuantity: 10),
 ];

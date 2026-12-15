@@ -5,6 +5,7 @@ import '../core/app_decorations.dart';
 import '../core/app_text.dart';
 import '../models/inventory_item.dart';
 import '../state/inventory_controller.dart';
+import '../utils/navigation.dart';
 import '../utils/thai_date.dart';
 import '../widgets/bottom_nav.dart';
 import '../widgets/empty_state.dart';
@@ -42,56 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _onNavTap(int index) {
     if (index == 0) return;
-    if (index == 3) {
-      _showProfileSheet();
-      return;
-    }
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(const SnackBar(content: Text('หน้านี้กำลังพัฒนา')));
-  }
-
-  void _showProfileSheet() {
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: AppColors.card,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(
-                  Icons.logout_rounded,
-                  size: 26,
-                  color: AppColors.expired,
-                ),
-                title: const Text(
-                  'ออกจากระบบ',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.expired,
-                  ),
-                ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  Navigator.pushNamedAndRemoveUntil(
-                    context,
-                    AppRoutes.login,
-                    (route) => false,
-                  );
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+    openTab(context, index);
   }
 
   @override
@@ -145,7 +97,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   foreground: AppColors.bannerSoonText,
                   icon: Icons.schedule_rounded,
                   text:
-                      '$soonCount รายการจะหมดอายุภายใน $kSoonThresholdDays วัน ใช้ให้หมดก่อนนะ',
+                      '$soonCount รายการจะหมดอายุภายใน ${ExpiryConfig.soonDays} วัน ใช้ให้หมดก่อนนะ',
                 ),
               ),
             if (_filter == _Filter.expired && expiredCount > 0)
