@@ -27,6 +27,7 @@ class Recipe {
     this.tip = '',
     this.sourceName = 'สูตรตัวอย่างของ Kitavi',
     this.sourceUrl,
+    this.wikiTitles = const [],
   });
 
   final String id;
@@ -40,6 +41,10 @@ class Recipe {
   final String tip;
   final String sourceName; // ตรงกับ Recipes.source_name ในฐานข้อมูล
   final String? sourceUrl; // ตรงกับ Recipes.source_url
+
+  /// ชื่อบทความ Wikipedia (อังกฤษ) ของเมนูนี้ ใช้ดึงรูปถ่ายจริงจาก Wikimedia Commons (CDN)
+  /// ลองทีละชื่อจนได้รูป ถ้าไม่ได้จะใช้ imageUrl
+  final List<String> wikiTitles;
 
   String get meta => '⏱ $minutes นาที • $servings ที่';
 }

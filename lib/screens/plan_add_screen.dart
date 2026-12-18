@@ -48,12 +48,13 @@ class _PlanAddScreenState extends State<PlanAddScreen> {
   int _fieldKey = 0;
 
   Future<void> _pickFromAll() async {
-    final result = await Navigator.pushNamed<List<String>>(
+    final result = await Navigator.pushNamed<dynamic>(
       context,
       AppRoutes.planPick,
       arguments: List<String>.of(_ids),
     );
-    if (result != null && mounted) {
+
+    if (result is List<String> && mounted) {
       setState(() {
         _ids = result;
         _fieldKey++;

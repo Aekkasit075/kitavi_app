@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../core/app_constants.dart';
+import '../services/auth_service.dart';
+import '../state/settings_controller.dart';
 import '../widgets/app_background.dart';
 
-/// หน้า Login (ยังเป็น frontend — ตรวจสอบกับบัญชีทดสอบใน DemoAccount)
+/// หน้า Login: อีเมล/รหัสผ่าน (บัญชีที่สมัครไว้ + บัญชีทดสอบ) และเข้าสู่ระบบด้วย Google จริง
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -41,19 +43,48 @@ class _LoginScreenState extends State<LoginScreen> {
       _error = null;
     });
 
-    // TODO: เปลี่ยนเป็นเรียก API / ฐานข้อมูลจริงภายหลัง
-    await Future<void>.delayed(const Duration(milliseconds: 1500));
-    if (!mounted) return;
-
-    final success =
-        email == DemoAccount.email && password == DemoAccount.password;
-
-    if (success) {
+    try {
+      final user = await AuthService.instance.signIn(email, password);
+      if (!mounted) return;
+      _applyUser(user);
       Navigator.pushReplacementNamed(context, AppRoutes.loginSuccess);
-    } else {
+    } on AuthException catch (e) {
+      if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง กรุณาลองอีกครั้ง';
+        _error = e.message;
+      });
+    }
+  }
+
+  void _applyUser(AuthUser user) {
+    SettingsScope.read(context).update((s) {
+      s.displayName = user.name;
+      s.email = user.email;
+      s.avatarUrl = user.photoUrl;
+    });
+  }
+
+  Future<void> _signInWithGoogle() async {
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final user = await AuthService.instance.signInWithGoogle();
+      if (!mounted) return;
+      if (user == null) {
+        setState(() => _loading = false); // ผู้ใช้ยกเลิก
+        return;
+      }
+      _applyUser(user);
+      Navigator.pushReplacementNamed(context, AppRoutes.loginSuccess);
+    } on AuthException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = e.message;
       });
     }
   }
@@ -190,7 +221,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 SizedBox(
                   height: 54,
                   child: OutlinedButton(
-                    onPressed: _loading ? null : _comingSoon,
+                    onPressed: _loading ? null : _signInWithGoogle,
                     style: OutlinedButton.styleFrom(
                       backgroundColor: AppColors.card,
                       foregroundColor: AppColors.textDark,
@@ -227,7 +258,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     TextButton(
-                      onPressed: _loading ? null : _comingSoon,
+                      onPressed: _loading ? null : () => Navigator.pushNamed(context, AppRoutes.register),
                       child: const Text(
                         'สมัครสมาชิก',
                         style: TextStyle(

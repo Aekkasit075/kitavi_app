@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../core/app_constants.dart';
 import '../core/app_decorations.dart';
 import '../core/app_text.dart';
 import '../models/inventory_item.dart';
+import '../services/auth_service.dart';
 import '../state/inventory_controller.dart';
 import '../state/meal_plan_controller.dart';
 import '../state/settings_controller.dart';
@@ -11,6 +13,7 @@ import '../utils/navigation.dart';
 import '../widgets/app_button.dart';
 import '../widgets/app_header.dart';
 import '../widgets/bottom_nav.dart';
+import '../widgets/user_avatar.dart';
 
 /// แท็บ "โปรไฟล์": ข้อมูลผู้ใช้ สถิติ การตั้งค่าการทำอาหาร การแจ้งเตือน และข้อมูลในแอพ
 class ProfileScreen extends StatelessWidget {
@@ -19,43 +22,21 @@ class ProfileScreen extends StatelessWidget {
   static const List<String> _avatars = ['🧑‍🍳', '👩‍🍳', '👨‍🍳', '🥗', '🍳', '🍜', '🥑', '🍓'];
 
   Future<void> _editName(BuildContext context, SettingsController s) async {
-    final controller = TextEditingController(text: s.displayName);
     final name = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-        title: const Text('ชื่อที่แสดง', style: AppText.sectionTitle),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          maxLength: 30,
-          style: AppText.field,
-          decoration: appFieldDecoration(hint: 'ชื่อของคุณ'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('ยกเลิก', style: TextStyle(fontSize: 16)),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(controller.text.trim()),
-            child: const Text(
-              'บันทึก',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.primary),
-            ),
-          ),
-        ],
-      ),
+      builder: (_) => _EditNameDialog(initial: s.displayName),
     );
-    controller.dispose();
     if (name != null && name.isNotEmpty) {
       s.update((x) => x.displayName = name);
     }
   }
 
+  static const String _actionGallery = '__gallery';
+  static const String _actionRemove = '__remove';
+
   Future<void> _pickAvatar(BuildContext context, SettingsController s) async {
-    final picked = await showModalBottomSheet<String>(
+    final hasPhoto = s.avatarPath != null || s.avatarUrl != null;
+    final choice = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
@@ -68,8 +49,24 @@ class ProfileScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('เลือกรูปประจำตัว', style: AppText.sectionTitle),
-              const SizedBox(height: 14),
+              const Text('รูปประจำตัว', style: AppText.sectionTitle),
+              const SizedBox(height: 8),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.photo_library_outlined, color: AppColors.primary, size: 28),
+                title: const Text('เลือกรูปจากคลังภาพ', style: AppText.body),
+                onTap: () => Navigator.of(ctx).pop(_actionGallery),
+              ),
+              if (hasPhoto)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.delete_outline_rounded, color: AppColors.expired, size: 28),
+                  title: const Text('ลบรูป แล้วใช้อีโมจิแทน', style: AppText.body),
+                  onTap: () => Navigator.of(ctx).pop(_actionRemove),
+                ),
+              const Divider(height: 24, color: AppColors.cardBorder),
+              const Text('หรือเลือกอีโมจิ', style: AppText.label),
+              const SizedBox(height: 12),
               Wrap(
                 spacing: 12,
                 runSpacing: 12,
@@ -78,17 +75,17 @@ class ProfileScreen extends StatelessWidget {
                     GestureDetector(
                       onTap: () => Navigator.of(ctx).pop(e),
                       child: Container(
-                        width: 64,
-                        height: 64,
+                        width: 60,
+                        height: 60,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: AppColors.freshTint,
                           shape: BoxShape.circle,
-                          border: e == s.avatarEmoji
+                          border: (!hasPhoto && e == s.avatarEmoji)
                               ? Border.all(color: AppColors.primary, width: 2.5)
                               : null,
                         ),
-                        child: Text(e, style: const TextStyle(fontSize: 32)),
+                        child: Text(e, style: const TextStyle(fontSize: 30)),
                       ),
                     ),
                 ],
@@ -98,7 +95,41 @@ class ProfileScreen extends StatelessWidget {
         ),
       ),
     );
-    if (picked != null) s.update((x) => x.avatarEmoji = picked);
+    if (choice == null) return;
+
+    if (choice == _actionGallery) {
+      try {
+        final file = await ImagePicker().pickImage(
+          source: ImageSource.gallery,
+          maxWidth: 1024,
+          maxHeight: 1024,
+          imageQuality: 85,
+        );
+        if (file != null) {
+          s.update((x) {
+            x.avatarPath = file.path;
+            x.avatarUrl = null;
+          });
+        }
+      } catch (_) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(const SnackBar(content: Text('ไม่สามารถเปิดคลังภาพได้ กรุณาลองอีกครั้ง')));
+        }
+      }
+    } else if (choice == _actionRemove) {
+      s.update((x) {
+        x.avatarPath = null;
+        x.avatarUrl = null;
+      });
+    } else {
+      s.update((x) {
+        x.avatarEmoji = choice;
+        x.avatarPath = null;
+        x.avatarUrl = null;
+      });
+    }
   }
 
   Future<bool> _confirm(BuildContext context, String title, String message) async {
@@ -169,16 +200,7 @@ class ProfileScreen extends StatelessWidget {
                     child: Stack(
                       clipBehavior: Clip.none,
                       children: [
-                        Container(
-                          width: 72,
-                          height: 72,
-                          alignment: Alignment.center,
-                          decoration: const BoxDecoration(
-                            color: AppColors.freshTint,
-                            shape: BoxShape.circle,
-                          ),
-                          child: Text(s.avatarEmoji, style: const TextStyle(fontSize: 38)),
-                        ),
+                        UserAvatar(settings: s, size: 72),
                         Positioned(
                           right: -2,
                           bottom: -2,
@@ -365,12 +387,15 @@ class ProfileScreen extends StatelessWidget {
                 icon: Icons.logout_rounded,
                 foreground: AppColors.expired,
                 borderColor: AppColors.deleteBorder,
-                onPressed: () => Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  AppRoutes.login,
-                  (route) => false,
-                ),
-              ),
+                onPressed: () async {
+                  await AuthService.instance.signOut();
+                  if (!context.mounted) return;
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    AppRoutes.login,
+                    (route) => false,
+                  );
+                },              ),
             ),
           ],
         ),
@@ -525,6 +550,57 @@ class _MiniStepper extends StatelessWidget {
           size: 38,
           iconSize: 22,
           onPressed: value < max ? () => onChanged(value + 1) : null,
+        ),
+      ],
+    );
+  }
+}
+
+/// กล่องแก้ไขชื่อ — ตัว dialog เป็นเจ้าของ TextEditingController และ dispose เมื่อปิดเสร็จ
+/// (ไม่ dispose ทันทีหลังปิด เพราะแอนิเมชันปิดยังใช้ช่องกรอกอยู่)
+class _EditNameDialog extends StatefulWidget {
+  const _EditNameDialog({required this.initial});
+
+  final String initial;
+
+  @override
+  State<_EditNameDialog> createState() => _EditNameDialogState();
+}
+
+class _EditNameDialogState extends State<_EditNameDialog> {
+  late final TextEditingController _controller =
+      TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      title: const Text('ชื่อที่แสดง', style: AppText.sectionTitle),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLength: 30,
+        style: AppText.field,
+        decoration: appFieldDecoration(hint: 'ชื่อของคุณ'),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('ยกเลิก', style: TextStyle(fontSize: 16)),
+        ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(_controller.text.trim()),
+          child: const Text(
+            'บันทึก',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.primary),
+          ),
         ),
       ],
     );

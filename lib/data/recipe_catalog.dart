@@ -3,14 +3,15 @@ import '../models/recipe.dart';
 /// สูตรอาหารตัวอย่าง 30 เมนู (ยังไม่เชื่อมฐานข้อมูล — ตรงกับตาราง Recipes / Recipe_Ingredients)
 /// ปริมาณวัตถุดิบเป็นหน่วยเดียวกับ data/ingredient_catalog.dart และเป็นปริมาณสำหรับ `servings` ที่
 ///
-/// รูปอาหาร: ใช้ลิงก์ CDN ภายนอก (loremflickr.com ดึงรูปถ่ายจริงจาก Flickr ตามคำค้น ล็อกรูปด้วย ?lock=)
-/// ถ้าอยากใช้รูปที่เจาะจงเอง ให้แทนค่า imageUrl ของเมนูนั้นเป็นลิงก์รูปที่ต้องการ
+/// รูปอาหาร (ลองตามลำดับ): 1) รูปถ่ายจริงจากบทความ Wikipedia ตาม wikiTitles (upload.wikimedia.org)
+/// 2) imageUrl (loremflickr.com ดึงรูปถ่ายจริงจาก Flickr ตามคำค้น) 3) พื้นสีอ่อนพร้อมอีโมจิ
+/// ถ้าอยากใช้รูปที่เจาะจงเอง ให้ใส่ลิงก์รูปตรงๆ ที่ imageUrl และเว้น wikiTitles เป็น []
 const List<Recipe> kRecipes = [
   Recipe(
     id: 'pad_kra_pao_chicken',
     name: 'ผัดกะเพราไก่',
     emoji: '🍛',
-    imageUrl: 'https://i.etsystatic.com/68120378/r/il/ef0f09/8608181351/il_1588xN.8608181351_ql5w.jpg',
+    imageUrl: 'https://loremflickr.com/800/600/thai,basil,stirfry/all?lock=1',
     minutes: 20,
     servings: 1,
     ingredients: [
@@ -32,6 +33,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'ตักใส่จาน เสิร์ฟกับข้าวสวยและไข่ดาว'),
     ],
     tip: 'ผัดไฟแรงตลอดและใส่ใบกะเพราช่วงท้ายสุดเพื่อให้ใบยังเขียวสด',
+    wikiTitles: ['Phat_kaphrao'],
   ),
   Recipe(
     id: 'omelet_pork',
@@ -56,12 +58,13 @@ const List<Recipe> kRecipes = [
       RecipeStep('ทอด', 'ทอดจนขอบเหลืองกรอบ พลิกอีกด้านจนสุกทั่ว ตักสะเด็ดน้ำมัน'),
     ],
     tip: 'ตีไข่ให้ขึ้นฟูและใช้น้ำมันร้อนจัด ไข่จะพองกรอบนอกนุ่มใน',
+    wikiTitles: ['Khai_chiao', 'Thai_omelette', 'Omelette'],
   ),
   Recipe(
     id: 'chicken_fried_rice',
     name: 'ข้าวผัดไก่',
     emoji: '🍚',
-    imageUrl: 'https://img.cdn4dd.com/cdn-cgi/image/fit%3Dcontain%2Cwidth%3D1200%2Cheight%3D672%2Cformat%3Dauto/https%3A/doordash-static.s3.amazonaws.com/media/photosV2/b56a1fde-7201-4979-a4b1-05d07b9f5a01-retina-large.png',
+    imageUrl: 'https://loremflickr.com/800/600/friedrice,chicken/all?lock=3',
     minutes: 20,
     servings: 1,
     ingredients: [
@@ -82,6 +85,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('ปรุงรส', 'ปรุงด้วยซีอิ๊วขาว ใส่ต้นหอม ผัดให้เข้ากัน'),
     ],
     tip: 'ใช้ข้าวที่หุงทิ้งไว้ข้ามคืน เมล็ดจะแยกกันสวย',
+    wikiTitles: ['Khao_phat', 'Fried_rice'],
   ),
   Recipe(
     id: 'tofu_pork_soup',
@@ -110,6 +114,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'โรยต้นหอมและผักชี ปิดไฟเสิร์ฟร้อน ๆ'),
     ],
     tip: 'ไม่ต้มเต้าหู้นานเกินไปเพื่อให้เนื้อยังนุ่มไม่แตก',
+    wikiTitles: ['Kaeng_chuet'],
   ),
   Recipe(
     id: 'morning_glory_stirfry',
@@ -136,6 +141,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'ผัดไม่เกิน 1 นาทีให้ผักยังกรอบ แล้วตักเสิร์ฟทันที'),
     ],
     tip: 'ไฟต้องแรงและผัดเร็ว ผักบุ้งจะกรอบและมีกลิ่นกระทะ',
+    wikiTitles: ['Phak_bung_fai_daeng', 'Water_spinach'],
   ),
   Recipe(
     id: 'steamed_egg',
@@ -161,12 +167,13 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'ยกลงเมื่อไข่เซ็ตเรียบเนียน โรยต้นหอม'),
     ],
     tip: 'นึ่งด้วยไฟอ่อนและแง้มฝา หน้าไข่จะเรียบไม่เป็นรู',
+    wikiTitles: ['Chawanmushi', 'Steamed_egg'],
   ),
   Recipe(
     id: 'green_curry_chicken',
     name: 'แกงเขียวหวานไก่',
     emoji: '🥘',
-    imageUrl: 'https://s359.thaicdn.net/pagebuilder/bafb1ee2-be6b-4293-bf87-eddad7f11fc1.jpg',
+    imageUrl: 'https://loremflickr.com/800/600/thai,greencurry/all?lock=7',
     minutes: 35,
     servings: 2,
     ingredients: [
@@ -187,12 +194,13 @@ const List<Recipe> kRecipes = [
       RecipeStep('ใส่โหระพา', 'ใส่โหระพา ปิดไฟ เสิร์ฟกับข้าวสวยหรือเส้นขนมจีน'),
     ],
     tip: 'อย่าต้มกะทิด้วยไฟแรงเกินไป เพราะกะทิจะแตกมันจนเกินไป',
+    wikiTitles: ['Green_curry'],
   ),
   Recipe(
     id: 'tom_yum_kung',
     name: 'ต้มยำกุ้ง',
     emoji: '🦐',
-    imageUrl: 'https://topthairealty.com/storage/39/content-2-top-10-thai-street-foods-you-must-try-4-tom-yum-goong-soup-with-fresh-herbs-2025-10-17-06-52-28.png',
+    imageUrl: 'https://loremflickr.com/800/600/tomyum/all?lock=8',
     minutes: 30,
     servings: 2,
     ingredients: [
@@ -214,6 +222,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'โรยผักชีแล้วเสิร์ฟร้อน ๆ'),
     ],
     tip: 'ใส่มะนาวหลังปิดไฟเสมอ รสเปรี้ยวจะสดและไม่ขม',
+    wikiTitles: ['Tom_yum'],
   ),
   Recipe(
     id: 'red_curry_pork_stirfry',
@@ -239,6 +248,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'ตักใส่จาน เสิร์ฟกับข้าวสวย'),
     ],
     tip: 'ผัดพริกแกงในน้ำมันนาน ๆ จนหอมก่อนใส่เนื้อสัตว์',
+    wikiTitles: ['Phat_phrik_khing'],
   ),
   Recipe(
     id: 'pad_see_ew',
@@ -268,12 +278,13 @@ const List<Recipe> kRecipes = [
       RecipeStep('ผัดให้ไหม้ขอบ', 'ผัดให้เส้นติดกระทะเล็กน้อยให้ได้กลิ่นหอม แล้วเสิร์ฟ'),
     ],
     tip: 'อย่าคนเส้นบ่อยเกินไป เส้นจะขาดและไม่ได้กลิ่นกระทะ',
+    wikiTitles: ['Phat_si-io'],
   ),
   Recipe(
     id: 'glass_noodle_salad',
     name: 'ยำวุ้นเส้นกุ้ง',
     emoji: '🥗',
-    imageUrl: 'https://hot-thai-kitchen.com/wp-content/uploads/2017/01/yum-woon-sen-sq.jpg',
+    imageUrl: 'https://loremflickr.com/800/600/thai,salad/all?lock=11',
     minutes: 20,
     servings: 2,
     ingredients: [
@@ -297,12 +308,13 @@ const List<Recipe> kRecipes = [
       RecipeStep('โรยหน้า', 'โรยผักชีและถั่วลิสงคั่วบุบ ชิมรสแล้วเสิร์ฟ'),
     ],
     tip: 'คลุกน้ำยำตอนวุ้นเส้นยังอุ่น เส้นจะซึมรสได้ดีกว่า',
+    wikiTitles: ['Yam_(Thai_salad)'],
   ),
   Recipe(
     id: 'pad_thai',
     name: 'ผัดไทยกุ้งสด',
     emoji: '🍝',
-    imageUrl: 'https://mrcuisto.com/assets/images/1753784582848-f7s2j88m.jpg',
+    imageUrl: 'https://loremflickr.com/800/600/padthai/all?lock=12',
     minutes: 25,
     servings: 1,
     ingredients: [
@@ -326,12 +338,13 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'โรยต้นหอมและถั่วลิสงบุบ เสิร์ฟกับมะนาวและถั่วงอก'),
     ],
     tip: 'แช่เส้นในน้ำธรรมดาจนนิ่มพอดี ไม่ต้องแช่น้ำร้อนจนเปื่อย',
+    wikiTitles: ['Pad_thai'],
   ),
   Recipe(
     id: 'som_tam',
     name: 'ส้มตำไทย',
     emoji: '🥗',
-    imageUrl: 'https://img.wongnai.com/p/400x0/2019/11/08/fbc90ce8a7f041fdb58fa26fe9a12a2e.jpg',
+    imageUrl: 'https://loremflickr.com/800/600/somtam/all?lock=13',
     minutes: 15,
     servings: 1,
     ingredients: [
@@ -354,12 +367,13 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'โรยถั่วลิสง เสิร์ฟทันที'),
     ],
     tip: 'ตำเบา ๆ พอให้ซึมรสเพื่อให้มะละกอยังกรอบ',
+    wikiTitles: ['Som_tam'],
   ),
   Recipe(
     id: 'tom_kha_chicken',
     name: 'ต้มข่าไก่',
     emoji: '🍲',
-    imageUrl: 'https://kgwkoken.nl/content/images/2026/03/Tom-Kha-Gai-with-fresh-ingredients.pngm',
+    imageUrl: 'https://loremflickr.com/800/600/tomkha/all?lock=14',
     minutes: 30,
     servings: 2,
     ingredients: [
@@ -381,6 +395,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('ปรุงรส', 'ปรุงด้วยน้ำปลา ปิดไฟแล้วบีบมะนาว'),
     ],
     tip: 'ต้มกะทิไฟอ่อนเพื่อให้น้ำซุปเนียนไม่แตกมัน',
+    wikiTitles: ['Tom_kha_kai'],
   ),
   Recipe(
     id: 'glass_noodle_soup',
@@ -408,6 +423,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'โรยต้นหอมแล้วเสิร์ฟร้อน ๆ'),
     ],
     tip: 'ใส่วุ้นเส้นช่วงท้ายเพื่อไม่ให้เปื่อยและดูดน้ำซุปจนแห้ง',
+    wikiTitles: ['Cellophane_noodles'],
   ),
   Recipe(
     id: 'garlic_pepper_fried_chicken',
@@ -432,6 +448,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('สะเด็ดน้ำมัน', 'ตักขึ้นสะเด็ดน้ำมันบนกระดาษซับ'),
     ],
     tip: 'ทอดด้วยไฟกลางเพื่อให้สุกถึงในโดยผิวไม่ไหม้',
+    wikiTitles: ['Fried_chicken'],
   ),
   Recipe(
     id: 'garlic_fried_pork',
@@ -457,6 +474,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'เสิร์ฟกับข้าวสวยและน้ำจิ้ม'),
     ],
     tip: 'หั่นหมูให้บางเท่า ๆ กัน จะสุกพร้อมกันและกรอบทั่วชิ้น',
+    wikiTitles: ['Pork_chop'],
   ),
   Recipe(
     id: 'hainanese_chicken_rice',
@@ -482,12 +500,13 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'หั่นไก่ จัดเสิร์ฟกับข้าว แตงกวา และน้ำจิ้ม'),
     ],
     tip: 'เก็บน้ำต้มไก่ไว้หุงข้าวและทำซุปเคียง ข้าวจะมันหอม',
+    wikiTitles: ['Khao_man_kai', 'Hainanese_chicken_rice'],
   ),
   Recipe(
     id: 'crispy_pork_kale',
     name: 'ผัดคะน้าหมูกรอบ',
     emoji: '🥬',
-    imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Stir-fried%20kale%20vegetable%20with%20crispy%20pork.jpg',
+    imageUrl: 'https://loremflickr.com/800/600/kale,stirfry/all?lock=19',
     minutes: 20,
     servings: 1,
     ingredients: [
@@ -508,6 +527,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('ใส่หมู', 'ใส่หมูกรอบ ผัดเร็ว ๆ แล้วเสิร์ฟ'),
     ],
     tip: 'ใส่หมูกรอบท้ายสุดเพื่อให้ยังกรอบ',
+    wikiTitles: ['Gai_lan'],
   ),
   Recipe(
     id: 'pa_lo_egg',
@@ -536,6 +556,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'ตักเสิร์ฟกับข้าวสวยร้อน ๆ'),
     ],
     tip: 'เคี่ยวนานและทิ้งข้ามคืน รสจะเข้าเนื้อและไข่มากขึ้น',
+    wikiTitles: ['Khai_phalo', 'Pa-lo'],
   ),
   Recipe(
     id: 'larb_moo',
@@ -563,12 +584,13 @@ const List<Recipe> kRecipes = [
       RecipeStep('ใส่ข้าวคั่ว', 'โรยข้าวคั่ว คลุกให้ทั่ว ชิมรสแล้วเสิร์ฟ'),
     ],
     tip: 'คั่วข้าวใหม่ทุกครั้ง กลิ่นหอมจะต่างจากข้าวคั่วสำเร็จรูปมาก',
+    wikiTitles: ['Larb'],
   ),
   Recipe(
     id: 'fish_congee',
     name: 'ข้าวต้มปลา',
     emoji: '🍲',
-    imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Khao%20tom%20pla.jpg',
+    imageUrl: 'https://loremflickr.com/800/600/ricesoup/all?lock=22',
     minutes: 30,
     servings: 1,
     ingredients: [
@@ -590,6 +612,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'โรยต้นหอม ผักชี และกระเทียมเจียว'),
     ],
     tip: 'ใส่ปลาตอนน้ำซุปเดือดอ่อน ๆ เนื้อปลาจะนุ่มไม่แตกเป็นผง',
+    wikiTitles: ['Khao_tom'],
   ),
   Recipe(
     id: 'garlic_pepper_shrimp',
@@ -615,12 +638,13 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'ผัดให้เข้ากัน ตักเสิร์ฟ'),
     ],
     tip: 'อย่าผัดกุ้งนานเกินไป เพราะเนื้อจะแข็ง',
+    wikiTitles: ['Shrimp_and_prawn_as_food'],
   ),
   Recipe(
     id: 'squid_salted_egg',
     name: 'ปลาหมึกผัดไข่เค็ม',
     emoji: '🦑',
-    imageUrl: 'https://commons.wikimedia.org/wiki/Special:FilePath/Stir-fried%20Squid%20with%20Salted%20Egg.jpg',
+    imageUrl: 'https://loremflickr.com/800/600/squid,stirfry/all?lock=24',
     minutes: 20,
     servings: 2,
     ingredients: [
@@ -641,6 +665,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('ใส่ไข่เค็ม', 'ใส่ไข่เค็มและซอสหอยนางรม คลุกให้ทั่ว โรยต้นหอม'),
     ],
     tip: 'ผัดปลาหมึกไฟแรงเวลาสั้น ๆ เนื้อจะนุ่มไม่เหนียว',
+    wikiTitles: ['Squid_as_food'],
   ),
   Recipe(
     id: 'shrimp_fried_rice',
@@ -668,6 +693,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('ปรุงรส', 'ปรุงด้วยซีอิ๊วขาวและน้ำตาล ใส่มะเขือเทศ ผัดเข้ากัน'),
     ],
     tip: 'บีบมะนาวและเสิร์ฟกับแตงกวาให้รสสดชื่น',
+    wikiTitles: ['Fried_rice'],
   ),
   Recipe(
     id: 'rad_na_pork',
@@ -696,6 +722,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('ราดหน้า', 'ราดน้ำข้นลงบนเส้นแล้วเสิร์ฟ'),
     ],
     tip: 'ละลายแป้งในน้ำเย็นก่อนเสมอ จะไม่เป็นก้อน',
+    wikiTitles: ['Rat_na'],
   ),
   Recipe(
     id: 'eggplant_basil_pork',
@@ -723,6 +750,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('ใส่โหระพา', 'ใส่โหระพา ผัดเข้ากันแล้วเสิร์ฟ'),
     ],
     tip: 'ใส่น้ำเล็กน้อยระหว่างผัดให้มะเขือนุ่มเร็วขึ้น',
+    wikiTitles: ['Eggplant'],
   ),
   Recipe(
     id: 'sour_curry_shrimp',
@@ -749,6 +777,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('ใส่กุ้ง', 'ใส่กุ้งสด ต้มจนสุก แล้วเสิร์ฟร้อน ๆ'),
     ],
     tip: 'ปรับรสเปรี้ยวด้วยมะขามเปียกทีละน้อยจนได้รสที่ชอบ',
+    wikiTitles: ['Kaeng_som'],
   ),
   Recipe(
     id: 'pork_congee',
@@ -776,6 +805,7 @@ const List<Recipe> kRecipes = [
       RecipeStep('เสิร์ฟ', 'โรยต้นหอม ผักชี และพริกไทย'),
     ],
     tip: 'คนบ่อย ๆ ระหว่างต้มเพื่อไม่ให้ข้าวติดก้นหม้อ',
+    wikiTitles: ['Congee'],
   ),
   Recipe(
     id: 'egg_salad',
@@ -803,5 +833,6 @@ const List<Recipe> kRecipes = [
       RecipeStep('ราดน้ำสลัด', 'ราดน้ำสลัดก่อนเสิร์ฟ'),
     ],
     tip: 'แช่ผักในน้ำเย็นจัดสักครู่ให้กรอบสดก่อนจัดจาน',
+    wikiTitles: ['Egg_salad'],
   ),
 ];

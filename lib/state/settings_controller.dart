@@ -8,6 +8,8 @@ class SettingsController extends ChangeNotifier {
   String displayName = 'ผู้ใช้ Kitavi';
   String email = DemoAccount.email;
   String avatarEmoji = '🧑‍🍳';
+  String? avatarPath; // รูปที่เลือกจากคลังภาพในเครื่อง
+  String? avatarUrl; // รูปโปรไฟล์จากบัญชี Google
 
   // จำนวนที่ที่ต้องการทำต่อมื้อ — ใช้ปรับปริมาณวัตถุดิบในสูตรทุกเมนู
   int servings = 1;

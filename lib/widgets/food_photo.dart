@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 
 import '../core/app_constants.dart';
 import '../models/recipe.dart';
+import '../services/recipe_photo_service.dart';
 
-/// รูปอาหารจริงจากลิงก์ CDN — เก็บแคชลงเครื่อง ไม่โหลดซ้ำ
+/// รูปอาหารจริงจาก CDN — ลองลิงก์ตามลำดับ (Wikipedia → imageUrl) และแคชลงเครื่อง
 /// ระหว่างโหลดหรือโหลดไม่ได้ จะแสดงพื้นสีอ่อนพร้อมอีโมจิของเมนูแทน
-class FoodPhoto extends StatelessWidget {
+class FoodPhoto extends StatefulWidget {
   const FoodPhoto({
     super.key,
     required this.recipe,
@@ -21,10 +22,24 @@ class FoodPhoto extends StatelessWidget {
   final BorderRadius borderRadius;
 
   @override
-  Widget build(BuildContext context) {
-    final placeholder = Container(
-      width: width,
-      height: height,
+  State<FoodPhoto> createState() => _FoodPhotoState();
+}
+
+class _FoodPhotoState extends State<FoodPhoto> {
+  late Future<List<String>> _urls = RecipePhotoService.urlsFor(widget.recipe);
+
+  @override
+  void didUpdateWidget(covariant FoodPhoto oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.recipe.id != widget.recipe.id) {
+      _urls = RecipePhotoService.urlsFor(widget.recipe);
+    }
+  }
+
+  Widget _placeholder() {
+    return Container(
+      width: widget.width,
+      height: widget.height,
       alignment: Alignment.center,
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -34,23 +49,38 @@ class FoodPhoto extends StatelessWidget {
         ),
       ),
       child: Text(
-        recipe.emoji,
-        style: TextStyle(fontSize: (height ?? 80) * 0.38),
+        widget.recipe.emoji,
+        style: TextStyle(fontSize: (widget.height ?? 80) * 0.38),
       ),
     );
+  }
 
+  Widget _image(List<String> urls, int index) {
+    return CachedNetworkImage(
+      imageUrl: urls[index],
+      fit: BoxFit.cover,
+      memCacheWidth: 800,
+      fadeInDuration: const Duration(milliseconds: 200),
+      placeholder: (_, __) => _placeholder(),
+      errorWidget: (_, __, ___) =>
+          index + 1 < urls.length ? _image(urls, index + 1) : _placeholder(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: borderRadius,
+      borderRadius: widget.borderRadius,
       child: SizedBox(
-        width: width,
-        height: height,
-        child: CachedNetworkImage(
-          imageUrl: recipe.imageUrl,
-          fit: BoxFit.cover,
-          memCacheWidth: 800,
-          fadeInDuration: const Duration(milliseconds: 200),
-          placeholder: (_, __) => placeholder,
-          errorWidget: (_, __, ___) => placeholder,
+        width: widget.width,
+        height: widget.height,
+        child: FutureBuilder<List<String>>(
+          future: _urls,
+          builder: (context, snapshot) {
+            final urls = snapshot.data;
+            if (urls == null || urls.isEmpty) return _placeholder();
+            return _image(urls, 0);
+          },
         ),
       ),
     );

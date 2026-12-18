@@ -14,6 +14,7 @@ import 'screens/plan_add_screen.dart';
 import 'screens/plan_edit_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/recipe_all_screen.dart';
+import 'screens/register_screen.dart';
 import 'screens/recipe_detail_screen.dart';
 import 'screens/recipe_home_screen.dart';
 import 'screens/recipe_picker_screen.dart';
@@ -94,6 +95,9 @@ Route<dynamic> _onGenerateRoute(RouteSettings settings) {
       break;
     case AppRoutes.login:
       page = const LoginScreen();
+      break;
+    case AppRoutes.register:
+      page = const RegisterScreen();
       break;
     case AppRoutes.loginSuccess:
       page = const LoginSuccessScreen();

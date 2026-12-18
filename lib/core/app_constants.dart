@@ -65,6 +65,7 @@ class AppRoutes {
 
   static const splash = '/';
   static const login = '/login';
+  static const register = '/register';
   static const loginSuccess = '/login-success';
   static const home = '/home';
   static const addItem = '/inventory/add';
@@ -85,6 +86,6 @@ class AppRoutes {
 class DemoAccount {
   DemoAccount._();
 
-  static const email = 'test@gmail.com';
+  static const email = 'demo@kitavi.com';
   static const password = '123456';
 }
